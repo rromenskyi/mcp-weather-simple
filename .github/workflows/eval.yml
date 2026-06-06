@@ -151,13 +151,16 @@ on:
           - 'off'
           - 'fat_tools'
           - 'fat_tools_lean'
-  schedule:
-    # 03:00 UTC every day. Runs the full default matrix (both 7b and
-    # 14b) so nightly trend data covers both sizes. Schedule uses the
-    # default `output_schema=off` so nightly-trend numbers stay
-    # comparable over time — flip to `on`/`both` via workflow_dispatch
-    # when you want to measure the experiment.
-    - cron: "0 3 * * *"
+  # Nightly schedule disabled — runs cost money for little signal.
+  # Re-enable by uncommenting; trigger manually via workflow_dispatch
+  # in the meantime.
+  # schedule:
+  #   # 03:00 UTC every day. Runs the full default matrix (both 7b and
+  #   # 14b) so nightly trend data covers both sizes. Schedule uses the
+  #   # default `output_schema=off` so nightly-trend numbers stay
+  #   # comparable over time — flip to `on`/`both` via workflow_dispatch
+  #   # when you want to measure the experiment.
+  #   - cron: "0 3 * * *"
 
 # Concurrency lock is per (model × schema) — chunk index is NOT in
 # the key so two re-runs of the same (model, schema) combo can't
